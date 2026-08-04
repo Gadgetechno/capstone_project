@@ -1,0 +1,3352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOL-AI Ultra - Next-Gen AI Comedy Writing Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/hover.css/2.3.1/css/hover-min.css">
+    <style>
+        :root {
+            --primary: #ffcc00;
+            --primary-dark: #e6b800;
+            --primary-light: #ffdb4d;
+            --secondary: #00f0ff;
+            --secondary-dark: #00d6e6;
+            --secondary-light: #4df9ff;
+            --accent: #cc00ff;
+            --accent-dark: #b300e6;
+            --accent-light: #d24dff;
+            --dark: #0a0a1a;
+            --darker: #050510;
+            --darkest: #020208;
+            --light: #f5f5ff;
+            --lighter: #ffffff;
+            --gray: #8888aa;
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-light: rgba(255, 255, 255, 0.15);
+            --glass-lighter: rgba(255, 255, 255, 0.2);
+            --glass-dark: rgba(0, 0, 0, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --glass-border-light: rgba(255, 255, 255, 0.3);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            --shadow-light: 0 12px 40px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 25px 60px rgba(0, 0, 0, 0.6);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            --transition-fast: all 0.2s ease-out;
+            --transition-slow: all 0.8s cubic-bezier(0.075, 0.82, 0.165, 1);
+            --border-radius: 16px;
+            --border-radius-lg: 24px;
+            --border-radius-xl: 32px;
+        }
+
+        [data-theme="light"] {
+            --dark: #f5f5ff;
+            --darker: #e6e6ff;
+            --darkest: #d6d6ff;
+            --light: #0a0a1a;
+            --lighter: #050510;
+            --glass: rgba(0, 0, 0, 0.1);
+            --glass-light: rgba(0, 0, 0, 0.15);
+            --glass-lighter: rgba(0, 0, 0, 0.2);
+            --glass-dark: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(0, 0, 0, 0.2);
+            --glass-border-light: rgba(0, 0, 0, 0.3);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            --shadow-light: 0 12px 40px rgba(0, 0, 0, 0.2);
+            --shadow-xl: 0 25px 60px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: var(--transition-fast);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(204, 0, 255, 0.2) 0%, transparent 25%),
+                radial-gradient(circle at 90% 80%, rgba(0, 240, 255, 0.2) 0%, transparent 25%),
+                radial-gradient(circle at 50% 50%, rgba(255, 204, 0, 0.15) 0%, transparent 30%);
+            background-attachment: fixed;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        h1, h2, h3, h4, .logo, .nav-links a {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            line-height: 1.2;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        section {
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Particles Background */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            opacity: 0;
+            animation: float-particle linear infinite;
+            filter: blur(1px);
+        }
+
+        @keyframes float-particle {
+            0% { transform: translateY(100vh) translateX(0) scale(0.5); opacity: 0; }
+            10% { opacity: 0.4; }
+            90% { opacity: 0.4; }
+            100% { transform: translateY(-100px) translateX(100px) scale(1); opacity: 0; }
+        }
+
+        /* Floating Shapes */
+        .floating-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .floating-shape {
+            position: absolute;
+            opacity: 0.03;
+            animation: float-shape linear infinite;
+            filter: blur(10px);
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--primary);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            top: 10%;
+            left: 5%;
+            animation-duration: 25s;
+        }
+
+        .shape-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--secondary);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            top: 60%;
+            left: 70%;
+            animation-duration: 30s;
+            animation-delay: 5s;
+        }
+
+        .shape-3 {
+            width: 500px;
+            height: 500px;
+            background: var(--accent);
+            border-radius: 40% 60% 70% 30% / 40% 70% 30% 60%;
+            top: 20%;
+            left: 60%;
+            animation-duration: 40s;
+            animation-delay: 10s;
+        }
+
+        @keyframes float-shape {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(50px, 100px) rotate(90deg); }
+            50% { transform: translate(100px, 50px) rotate(180deg); }
+            75% { transform: translate(50px, 0) rotate(270deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 25px 0;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            background-color: var(--glass);
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+            background-color: rgba(10, 10, 26, 0.9);
+        }
+
+        [data-theme="light"] header.scrolled {
+            background-color: rgba(245, 245, 255, 0.9);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+            letter-spacing: 3px;
+            position: relative;
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 20px rgba(255, 204, 0, 0.3);
+        }
+
+        .logo::after {
+            content: 'ULTRA';
+            position: absolute;
+            top: -8px;
+            right: -35px;
+            font-size: 0.8rem;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            padding: 8px 0;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Orbitron', sans-serif;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--lighter);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .theme-toggle {
+            background: var(--glass-light);
+            border: 1px solid var(--glass-border);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            color: var(--light);
+            font-size: 1.3rem;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background: var(--glass);
+            transform: rotate(30deg) scale(1.1);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+            color: var(--secondary);
+        }
+
+        .btn-nav {
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            border: none;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: var(--dark);
+            box-shadow: 0 0 25px rgba(255, 204, 0, 0.4);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-nav::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 40px rgba(255, 204, 0, 0.7);
+        }
+
+        .btn-nav:hover::before {
+            opacity: 1;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.8rem;
+            cursor: pointer;
+            z-index: 1001;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-btn:hover {
+            color: var(--secondary);
+            transform: rotate(90deg);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            min-height: 900px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 120px;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 100px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text {
+            flex: 1;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 30px;
+            line-height: 1.1;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 900;
+            letter-spacing: 3px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 5px;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition-slow);
+        }
+
+        .hero h1:hover::after {
+            transform: scaleX(1);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 50px;
+            max-width: 700px;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 18px 40px;
+            border-radius: var(--border-radius-xl);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            border: none;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: var(--dark);
+            box-shadow: 0 0 30px rgba(255, 204, 0, 0.5);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 0 50px rgba(255, 204, 0, 0.8);
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
+            opacity: 0;
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .btn-primary:hover::after {
+            opacity: 1;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--light);
+            border: 2px solid var(--secondary);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-secondary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(204, 0, 255, 0.2));
+            opacity: 0;
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 240, 255, 0.2);
+            transform: translateY(-8px);
+            box-shadow: 0 0 50px rgba(0, 240, 255, 0.6);
+            color: var(--lighter);
+        }
+
+        .btn-secondary:hover::before {
+            opacity: 1;
+        }
+
+        .hero-bot {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            height: 700px;
+            perspective: 1200px;
+        }
+
+        .bot-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            transform-style: preserve-3d;
+            animation: float-container 8s ease-in-out infinite;
+        }
+
+        @keyframes float-container {
+            0% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
+            50% { transform: translateY(-40px) rotateX(5deg) rotateY(5deg); }
+            100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
+        }
+
+        .bot-avatar {
+            width: 100%;
+            height: 100%;
+            background-image: url('https://assets5.lottiefiles.com/packages/lf20_5tkzkblw.json');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            filter: drop-shadow(0 0 40px rgba(0, 240, 255, 0.8));
+            transform-style: preserve-3d;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotateY(0deg); }
+            50% { transform: translateY(-40px) rotateY(15deg); }
+            100% { transform: translateY(0px) rotateY(0deg); }
+        }
+
+        .bot-glows {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            transform-style: preserve-3d;
+        }
+
+        .glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.7;
+            mix-blend-mode: screen;
+            transform-style: preserve-3d;
+        }
+
+        .glow-1 {
+            width: 250px;
+            height: 250px;
+            background: var(--primary);
+            top: 50px;
+            left: 50px;
+            animation: pulse 5s infinite alternate;
+            transform: translateZ(20px);
+        }
+
+        .glow-2 {
+            width: 300px;
+            height: 300px;
+            background: var(--secondary);
+            bottom: 30px;
+            right: 30px;
+            animation: pulse 6s infinite alternate-reverse;
+            transform: translateZ(10px);
+        }
+
+        .glow-3 {
+            width: 200px;
+            height: 200px;
+            background: var(--accent);
+            top: 100px;
+            right: 50px;
+            animation: pulse 4.5s infinite alternate;
+            transform: translateZ(30px);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1) translateZ(20px); opacity: 0.7; }
+            50% { opacity: 0.4; }
+            100% { transform: scale(1.4) translateZ(20px); opacity: 0.3; }
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--light);
+            text-decoration: none;
+            font-size: 1rem;
+            z-index: 2;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .scroll-down:hover {
+            opacity: 1;
+            transform: translateX(-50%) translateY(10px);
+            color: var(--secondary);
+        }
+
+        .scroll-down i {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        /* Features Section */
+        .section {
+            padding: 150px 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .section-title h2 {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 900;
+            letter-spacing: 3px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 5px;
+        }
+
+        .section-title p {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 50px;
+        }
+
+        .feature-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: var(--border-radius-xl);
+            padding: 50px 45px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 204, 0, 0.15), rgba(204, 0, 255, 0.15));
+            opacity: 0;
+            transition: var(--transition-slow);
+            z-index: -1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--secondary);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.2);
+            text-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+        }
+
+        .feature-card h3 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .feature-card h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover h3::after {
+            width: 100%;
+        }
+
+        .feature-card p {
+            opacity: 0.9;
+            line-height: 1.8;
+            font-size: 1.2rem;
+        }
+
+        /* Chatbot Section */
+        .chatbot-section {
+            background: linear-gradient(180deg, rgba(10, 10, 26, 0) 0%, rgba(204, 0, 255, 0.1) 100%);
+            padding: 150px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chatbot-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(0, 240, 255, 0.05) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .chatbot-container {
+            display: flex;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .chatbot-demo {
+            flex: 1;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: var(--border-radius-xl);
+            padding: 45px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            height: 700px;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chatbot-demo::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(255, 204, 0, 0.05) 0%, transparent 70%);
+            opacity: 0;
+            transition: var(--transition-slow);
+            z-index: -1;
+        }
+
+        .chatbot-demo:hover {
+            border-color: var(--secondary);
+            box-shadow: 0 30px 70px rgba(0, 240, 255, 0.3);
+        }
+
+        .chatbot-demo:hover::before {
+            opacity: 1;
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .chat-avatar {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 25px;
+            font-size: 2rem;
+            box-shadow: 0 0 30px rgba(255, 204, 0, 0.5);
+            transition: var(--transition);
+        }
+
+        .chatbot-demo:hover .chat-avatar {
+            transform: rotateY(180deg);
+            box-shadow: 0 0 40px rgba(255, 204, 0, 0.8);
+        }
+
+        .chat-title {
+            flex: 1;
+        }
+
+        .chat-title h3 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+
+        .chat-title p {
+            font-size: 1rem;
+            opacity: 0.8;
+            display: flex;
+            align-items: center;
+        }
+
+        .chat-title p::before {
+            content: '';
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--secondary);
+            margin-right: 10px;
+            box-shadow: 0 0 15px var(--secondary);
+            animation: pulse 2s infinite;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 30px;
+            padding-right: 20px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--secondary) transparent;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background-color: var(--secondary);
+            border-radius: 4px;
+        }
+
+        .message {
+            margin-bottom: 25px;
+            max-width: 90%;
+            padding: 18px 25px;
+            border-radius: var(--border-radius-lg);
+            line-height: 1.6;
+            position: relative;
+            animation: fadeIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .bot-message {
+            background: rgba(0, 240, 255, 0.2);
+            border-bottom-left-radius: var(--border-radius);
+            align-self: flex-start;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+        }
+
+        .bot-message:hover {
+            box-shadow: 0 5px 15px rgba(0, 240, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .user-message {
+            background: rgba(255, 204, 0, 0.2);
+            border-bottom-right-radius: var(--border-radius);
+            margin-left: auto;
+            border: 1px solid rgba(255, 204, 0, 0.3);
+        }
+
+        .user-message:hover {
+            box-shadow: 0 5px 15px rgba(255, 204, 0, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .chat-input input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-xl);
+            padding: 18px 30px;
+            color: var(--light);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .chat-input input:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .chat-input input::placeholder {
+            opacity: 0.6;
+        }
+
+        .chat-input button {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border: none;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            color: var(--dark);
+            font-size: 1.8rem;
+            box-shadow: 0 0 30px rgba(255, 204, 0, 0.5);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chat-input button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .chat-input button:hover {
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: 0 0 40px rgba(255, 204, 0, 0.8);
+        }
+
+        .chat-input button:hover::before {
+            opacity: 1;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            background: rgba(0, 240, 255, 0.2);
+            border-radius: var(--border-radius-lg);
+            border-bottom-left-radius: var(--border-radius);
+            width: fit-content;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            margin-bottom: 25px;
+        }
+
+        .typing-dot {
+            width: 12px;
+            height: 12px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            margin: 0 5px;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.6; }
+            30% { transform: translateY(-10px); opacity: 1; }
+        }
+
+        .chatbot-controls {
+            flex: 1;
+        }
+
+        .personality-selector {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: var(--border-radius-xl);
+            padding: 45px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .personality-selector::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(204, 0, 255, 0.05) 0%, transparent 70%);
+            opacity: 0;
+            transition: var(--transition-slow);
+            z-index: -1;
+        }
+
+        .personality-selector:hover {
+            border-color: var(--accent);
+            box-shadow: 0 30px 70px rgba(204, 0, 255, 0.3);
+        }
+
+        .personality-selector:hover::before {
+            opacity: 1;
+        }
+
+        .personality-selector h3 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .personality-selector h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .personality-selector:hover h3::after {
+            width: 100%;
+        }
+
+        .personality-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .personality-option {
+            padding: 12px 25px;
+            border-radius: var(--border-radius-xl);
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .personality-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            opacity: 0;
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .personality-option:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .personality-option.active {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: var(--dark);
+            font-weight: 700;
+            border-color: transparent;
+            box-shadow: 0 0 30px rgba(255, 204, 0, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .personality-option.active::before {
+            opacity: 1;
+        }
+
+        .joke-types {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: var(--border-radius-xl);
+            padding: 45px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .joke-types::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(0, 240, 255, 0.05) 0%, transparent 70%);
+            opacity: 0;
+            transition: var(--transition-slow);
+            z-index: -1;
+        }
+
+        .joke-types:hover {
+            border-color: var(--secondary);
+            box-shadow: 0 30px 70px rgba(0, 240, 255, 0.3);
+        }
+
+        .joke-types:hover::before {
+            opacity: 1;
+        }
+
+        .joke-types h3 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .joke-types h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .joke-types:hover h3::after {
+            width: 100%;
+        }
+
+        .joke-type-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 15px;
+        }
+
+        .joke-type {
+            padding: 12px 25px;
+            border-radius: var(--border-radius-xl);
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+            font-size: 1.1rem;
+            text-align: center;
+            transition: var(--transition);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .joke-type::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            opacity: 0;
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .joke-type:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .joke-type.active {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: var(--dark);
+            font-weight: 700;
+            border-color: transparent;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .joke-type.active::before {
+            opacity: 1;
+        }
+
+        /* Demo Carousel */
+        .demo-carousel {
+            margin-top: 150px;
+            position: relative;
+        }
+
+        .demo-carousel::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(180deg, rgba(10, 10, 26, 0) 0%, rgba(10, 10, 26, 1) 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        [data-theme="light"] .demo-carousel::before {
+            background: linear-gradient(180deg, rgba(245, 245, 255, 0) 0%, rgba(245, 245, 255, 1) 100%);
+        }
+
+        .carousel-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: var(--border-radius-xl);
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--glass-border);
+        }
+
+        .carousel-slide {
+            display: flex;
+            transition: transform 0.7s cubic-bezier(0.215, 0.610, 0.355, 1);
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 60px;
+            border: 1px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 204, 0, 0.05), rgba(204, 0, 255, 0.05));
+            opacity: 0;
+            transition: var(--transition-slow);
+            z-index: -1;
+        }
+
+        .carousel-item:hover::before {
+            opacity: 1;
+        }
+
+        .carousel-item h3 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--primary);
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .carousel-item h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .carousel-item:hover h3::after {
+            width: 100%;
+        }
+
+        .carousel-item p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .carousel-item .joke-type {
+            display: inline-block;
+            margin-bottom: 30px;
+            padding: 10px 25px;
+            background: rgba(255, 204, 0, 0.2);
+            border-color: rgba(255, 204, 0, 0.4);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .carousel-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+            gap: 20px;
+        }
+
+        .carousel-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-dot::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            transform: scale(0);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .carousel-dot.active::after {
+            transform: scale(1);
+        }
+
+        .carousel-dot:hover {
+            transform: scale(1.3);
+        }
+
+        /* Roadmap Section */
+        .roadmap {
+            background: linear-gradient(180deg, rgba(204, 0, 255, 0.1) 0%, rgba(10, 10, 26, 0) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .roadmap::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 80% 20%, rgba(255, 204, 0, 0.05) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .roadmap-items {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .roadmap-items::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            border-radius: 3px;
+        }
+
+        .roadmap-item {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: var(--border-radius-lg);
+            padding: 40px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            margin-left: 70px;
+            position: relative;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .roadmap-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 204, 0, 0.1), rgba(204, 0, 255, 0.1));
+            opacity: 0;
+            transition: var(--transition-slow);
+            z-index: -1;
+        }
+
+        .roadmap-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--secondary);
+        }
+
+        .roadmap-item:hover::before {
+            opacity: 1;
+        }
+
+        .roadmap-item::after {
+            content: '';
+            position: absolute;
+            left: -58px;
+            top: 45px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border: 6px solid var(--dark);
+            box-shadow: 0 0 30px rgba(255, 204, 0, 0.7);
+            transition: var(--transition);
+        }
+
+        .roadmap-item:hover::after {
+            transform: scale(1.2);
+            box-shadow: 0 0 40px rgba(255, 204, 0, 0.9);
+        }
+
+        .roadmap-item h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .roadmap-item h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .roadmap-item:hover h3::after {
+            width: 100%;
+        }
+
+        .roadmap-item p {
+            opacity: 0.9;
+            line-height: 1.8;
+            font-size: 1.2rem;
+        }
+
+        .roadmap-item .date {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            margin-top: 20px;
+            display: block;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 150px 0;
+            background: linear-gradient(135deg, rgba(255, 204, 0, 0.1), rgba(204, 0, 255, 0.1));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(0, 240, 255, 0.1) 0%, transparent 70%);
+            z-index: -1;
+            animation: rotate-gradient 60s linear infinite;
+        }
+
+        @keyframes rotate-gradient {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .cta-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-content h2 {
+            font-size: 3.5rem;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 3px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .cta-content h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 5px;
+        }
+
+        .cta-content p {
+            font-size: 1.5rem;
+            margin-bottom: 50px;
+            opacity: 0.9;
+        }
+
+        .cta-btns {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 150px 0;
+            background: linear-gradient(180deg, rgba(10, 10, 26, 0) 0%, rgba(0, 240, 255, 0.05) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 70%, rgba(204, 0, 255, 0.05) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 80px;
+        }
+
+        .testimonial-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: var(--border-radius-xl);
+            padding: 40px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 204, 0, 0.1), rgba(0, 240, 255, 0.1));
+            opacity: 0;
+            transition: var(--transition-slow);
+            z-index: -1;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--secondary);
+        }
+
+        .testimonial-card:hover::before {
+            opacity: 1;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .testimonial-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 20px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .testimonial-author h4 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .testimonial-author p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .testimonial-text::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: -15px;
+            font-size: 4rem;
+            opacity: 0.1;
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .testimonial-rating {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: 150px 0;
+            background: linear-gradient(180deg, rgba(0, 240, 255, 0.05) 0%, rgba(10, 10, 26, 0) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 30%, rgba(204, 0, 255, 0.05) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 80px;
+        }
+
+        .pricing-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: var(--border-radius-xl);
+            padding: 50px 40px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .pricing-card.popular {
+            border: 1px solid var(--primary);
+            box-shadow: 0 0 40px rgba(255, 204, 0, 0.3);
+        }
+
+        .pricing-card.popular::before {
+            content: 'POPULAR';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: var(--dark);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 204, 0, 0.1), rgba(204, 0, 255, 0.1));
+            opacity: 0;
+            transition: var(--transition-slow);
+            z-index: -1;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--secondary);
+        }
+
+        .pricing-card:hover::before {
+            opacity: 1;
+        }
+
+        .pricing-tier {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+            color: var(--primary);
+        }
+
+        .pricing-price {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+
+        .pricing-price::before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .pricing-card:hover .pricing-price::before {
+            width: 100%;
+        }
+
+        .pricing-period {
+            font-size: 1rem;
+            opacity: 0.8;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .pricing-features {
+            margin-bottom: 40px;
+            text-align: left;
+        }
+
+        .pricing-feature {
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 30px;
+            font-size: 1.1rem;
+        }
+
+        .pricing-feature::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--secondary);
+        }
+
+        .pricing-card .btn {
+            width: 100%;
+            font-size: 1.1rem;
+            padding: 18px;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 150px 0;
+            background: linear-gradient(180deg, rgba(204, 0, 255, 0.05) 0%, rgba(10, 10, 26, 0) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .faq-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 80%, rgba(0, 240, 255, 0.05) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .faq-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            margin-top: 80px;
+        }
+
+        .faq-item {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .faq-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(204, 0, 255, 0.1));
+            opacity: 0;
+            transition: var(--transition-slow);
+            z-index: -1;
+        }
+
+        .faq-item.active {
+            border-color: var(--secondary);
+        }
+
+        .faq-item.active::before {
+            opacity: 1;
+        }
+
+        .faq-question {
+            font-size: 1.3rem;
+            margin-bottom: 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .faq-question::after {
+            content: '\f078';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            transition: var(--transition);
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.215, 0.610, 0.355, 1);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            margin-top: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(180deg, rgba(10, 10, 26, 0) 0%, rgba(10, 10, 26, 1) 30%);
+            padding: 120px 0 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        [data-theme="light"] footer {
+            background: linear-gradient(180deg, rgba(245, 245, 255, 0) 0%, rgba(245, 245, 255, 1) 30%);
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(255, 204, 0, 0.05) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-logo {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 900;
+            letter-spacing: 3px;
+            position: relative;
+        }
+
+        .footer-logo::after {
+            content: 'ULTRA';
+            position: absolute;
+            top: -8px;
+            right: -40px;
+            font-size: 0.9rem;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .footer-text {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .footer-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-links a:hover::after {
+            width: 100%;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .social-links a {
+            color: var(--light);
+            font-size: 1.8rem;
+            transition: var(--transition);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px);
+            color: var(--secondary);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+            background: var(--glass-light);
+        }
+
+        .newsletter {
+            max-width: 600px;
+            margin: 0 auto 50px;
+            position: relative;
+        }
+
+        .newsletter input {
+            width: 100%;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-xl);
+            padding: 18px 30px;
+            color: var(--light);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            outline: none;
+            transition: var(--transition);
+            padding-right: 180px;
+        }
+
+        .newsletter input:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.4);
+            background: var(--glass-light);
+        }
+
+        .newsletter button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border: none;
+            border-radius: var(--border-radius-xl);
+            padding: 13px 25px;
+            color: var(--dark);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+        }
+
+        .copyright {
+            opacity: 0.7;
+            font-size: 0.9rem;
+            margin-top: 50px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1440px) {
+            .container {
+                max-width: 1200px;
+            }
+            
+            .hero h1 {
+                font-size: 4rem;
+            }
+            
+            .section-title h2 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .container {
+                max-width: 1000px;
+                padding: 0 30px;
+            }
+            
+            .hero-content {
+                gap: 60px;
+            }
+            
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .hero-bot {
+                height: 600px;
+            }
+            
+            .bot-container {
+                width: 400px;
+                height: 400px;
+            }
+            
+            .section-title h2 {
+                font-size: 2.8rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-text {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-btns {
+                justify-content: center;
+            }
+
+            .hero-bot {
+                height: 500px;
+                margin-top: 50px;
+            }
+
+            .chatbot-container {
+                flex-direction: column;
+            }
+
+            .chatbot-controls {
+                width: 100%;
+                margin-top: 50px;
+            }
+            
+            .testimonials-grid,
+            .pricing-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: var(--darkest);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 40px;
+                z-index: 1000;
+                opacity: 0;
+                pointer-events: none;
+                transition: var(--transition);
+            }
+            
+            .nav-links.active {
+                opacity: 1;
+                pointer-events: all;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                z-index: 1001;
+            }
+
+            .hero {
+                min-height: auto;
+                padding-top: 120px;
+                padding-bottom: 100px;
+                height: auto;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section {
+                padding: 100px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title p {
+                font-size: 1.1rem;
+            }
+            
+            .feature-card {
+                padding: 30px;
+            }
+            
+            .feature-card h3 {
+                font-size: 1.5rem;
+            }
+            
+            .carousel-item {
+                padding: 40px;
+            }
+            
+            .carousel-item h3 {
+                font-size: 1.5rem;
+            }
+            
+            .carousel-item p {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .testimonials-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .newsletter input {
+                padding-right: 30px;
+            }
+            
+            .newsletter button {
+                position: relative;
+                width: 100%;
+                margin-top: 15px;
+                right: auto;
+                top: auto;
+            }
+        }
+
+        /* Animation Classes */
+        .neon-text {
+            text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary), 0 0 30px var(--accent);
+            animation: neon-pulse 2s infinite alternate;
+        }
+
+        @keyframes neon-pulse {
+            from { text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary), 0 0 30px var(--accent); }
+            to { text-shadow: 0 0 15px var(--primary), 0 0 25px var(--primary), 0 0 35px var(--accent); }
+        }
+
+        .glitch {
+            position: relative;
+        }
+
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.8;
+        }
+
+        .glitch::before {
+            color: var(--secondary);
+            animation: glitch-effect 3s infinite linear alternate-reverse;
+            z-index: -1;
+        }
+
+        .glitch::after {
+            color: var(--accent);
+            animation: glitch-effect 2s infinite linear alternate;
+            z-index: -2;
+        }
+
+        @keyframes glitch-effect {
+            0% { transform: translate(0); }
+            20% { transform: translate(-5px, 5px); }
+            40% { transform: translate(-5px, -5px); }
+            60% { transform: translate(5px, 5px); }
+            80% { transform: translate(5px, -5px); }
+            100% { transform: translate(0); }
+        }
+
+        .hover-glow:hover {
+            box-shadow: 0 0 20px var(--secondary);
+        }
+
+        /* 3D Card Effect */
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--primary), var(--accent));
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(var(--primary-light), var(--accent-light));
+        }
+    </style>
+</head>
+<body>
+    <div class="particles-container" id="particles"></div>
+    <div class="floating-shapes">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+    </div>
+
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">LOL-AI</a>
+                <div class="nav-links" id="navLinks">
+                    <a href="#features">Features</a>
+                    <a href="#chatbot">Chatbot</a>
+                    <a href="#demo">Demo</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#roadmap">Roadmap</a>
+                </div>
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="btn-nav">Sign Up</button>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text" data-aos="fade-right" data-aos-delay="100">
+                    <h1 class="neon-text">The Future of Comedy is AI</h1>
+                    <p>Your ultimate AI-powered comedy writing assistant that generates hilarious content tailored to your unique sense of humor. From one-liners to full stand-up routines, we've got you covered.</p>
+                    <div class="hero-btns">
+                        <button class="btn btn-primary hvr-float">Start Creating</button>
+                        <button class="btn btn-secondary hvr-float">Watch Demo</button>
+                    </div>
+                </div>
+                <div class="hero-bot" data-aos="fade-left" data-aos-delay="200">
+                    <div class="bot-container">
+                        <div class="bot-avatar" id="botAvatar"></div>
+                        <div class="bot-glows">
+                            <div class="glow glow-1"></div>
+                            <div class="glow glow-2"></div>
+                            <div class="glow glow-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a href="#features" class="scroll-down hvr-bob">
+            <i class="fas fa-chevron-down"></i>
+            <span>Explore More</span>
+        </a>
+    </section>
+
+    <section class="section" id="features">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Comedy Superpowers</h2>
+                <p>LOL-AI Ultra comes packed with everything you need to generate laughs on demand across any platform</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card card-3d" data-aos="fade-up" data-aos-delay="100" data-tilt data-tilt-max="10" data-tilt-speed="400">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Instant Joke Generator</h3>
+                    <p>Get hilarious one-liners and puns in seconds on any topic you choose. Perfect for social media or breaking the ice at events.</p>
+                </div>
+                <div class="feature-card card-3d" data-aos="fade-up" data-aos-delay="200" data-tilt data-tilt-max="10" data-tilt-speed="400">
+                    <div class="feature-icon">
+                        <i class="fas fa-scroll"></i>
+                    </div>
+                    <h3>Script Builder</h3>
+                    <p>Craft complete stand-up comedy routines with structured setups, punchlines, and transitions tailored to your comedic style.</p>
+                </div>
+                <div class="feature-card card-3d" data-aos="fade-up" data-aos-delay="300" data-tilt data-tilt-max="10" data-tilt-speed="400">
+                    <div class="feature-icon">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <h3>Meme & Caption Wizard</h3>
+                    <p>Upload any image and get perfectly matched captions or meme text that will make it go viral across social platforms.</p>
+                </div>
+                <div class="feature-card card-3d" data-aos="fade-up" data-aos-delay="100" data-tilt data-tilt-max="10" data-tilt-speed="400">
+                    <div class="feature-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>Roast Battle Mode</h3>
+                    <p>Sharpen your wit with savage (but good-natured) roast lines. Great for comedy writers and improv performers.</p>
+                </div>
+                <div class="feature-card card-3d" data-aos="fade-up" data-aos-delay="200" data-tilt data-tilt-max="10" data-tilt-speed="400">
+                    <div class="feature-icon">
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                    <h3>Voice-to-Joke Generator</h3>
+                    <p>Speak your thoughts and get instant joke conversions. Perfect for brainstorming on the go or capturing spontaneous ideas.</p>
+                </div>
+                <div class="feature-card card-3d" data-aos="fade-up" data-aos-delay="300" data-tilt data-tilt-max="10" data-tilt-speed="400">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI Personality Selector</h3>
+                    <p>Choose from different comedy styles: Sarcastic, Dad Joke, Savage, Witty, or Absurd - whatever fits your mood and audience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section chatbot-section" id="chatbot">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Meet Your Comedy AI</h2>
+                <p>Interact with our hilarious AI assistant and generate comedy gold in seconds</p>
+            </div>
+            <div class="chatbot-container">
+                <div class="chatbot-demo card-3d" data-aos="fade-right" data-tilt data-tilt-max="5" data-tilt-speed="400">
+                    <div class="chat-header">
+                        <div class="chat-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="chat-title">
+                            <h3>LOL-AI Assistant</h3>
+                            <p>Online - Savage Mode</p>
+                        </div>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot-message">
+                            Hey there! I'm your AI comedy assistant. What kind of humor can I whip up for you today?
+                        </div>
+                        <div class="message user-message">
+                            Can you roast my friend who's always late?
+                        </div>
+                        <div class="message bot-message">
+                            Sure thing! Here's one: "Your punctuality is like a solar eclipse - rare, brief, and leaves everyone wondering when it'll happen again."
+                        </div>
+                        <div class="message user-message">
+                            That's perfect! Can you make it more savage?
+                        </div>
+                        <div class="message bot-message">
+                            Absolutely: "You're so late, even your shadow has given up waiting and gone home. Your watch isn't broken, it's just in mourning for your sense of time."
+                        </div>
+                        <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="userInput" placeholder="Ask me to write a joke about...">
+                        <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+                <div class="chatbot-controls" data-aos="fade-left">
+                    <div class="personality-selector card-3d" data-tilt data-tilt-max="5" data-tilt-speed="400">
+                        <h3>AI Personality</h3>
+                        <div class="personality-options">
+                            <div class="personality-option active">Savage</div>
+                            <div class="personality-option">Sarcastic</div>
+                            <div class="personality-option">Dad Jokes</div>
+                            <div class="personality-option">Witty</div>
+                            <div class="personality-option">Absurd</div>
+                            <div class="personality-option">Dark</div>
+                            <div class="personality-option">Punny</div>
+                            <div class="personality-option">Observational</div>
+                        </div>
+                    </div>
+                    <div class="joke-types card-3d" data-tilt data-tilt-max="5" data-tilt-speed="400">
+                        <h3>Joke Types</h3>
+                        <div class="joke-type-options">
+                            <div class="joke-type active">One-liners</div>
+                            <div class="joke-type">Puns</div>
+                            <div class="joke-type">Roasts</div>
+                            <div class="joke-type">Memes</div>
+                            <div class="joke-type">Scripts</div>
+                            <div class="joke-type">Tweets</div>
+                            <div class="joke-type">Replies</div>
+                            <div class="joke-type">Stories</div>
+                            <div class="joke-type">Pickup Lines</div>
+                            <div class="joke-type">Insults</div>
+                            <div class="joke-type">Comedy Bits</div>
+                            <div class="joke-type">Satire</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section demo-carousel" id="demo">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>AI-Generated Comedy Samples</h2>
+                <p>See what LOL-AI Ultra can create in seconds</p>
+            </div>
+            <div class="carousel-container" data-aos="zoom-in">
+                <div class="carousel-slide" id="carouselSlide">
+                    <div class="carousel-item">
+                        <div class="joke-type">Pun</div>
+                        <h3>Why don't scientists trust atoms?</h3>
+                        <p>Because they make up everything! Just like my excuses for eating that entire pizza last night. Atoms are the ultimate con artists of the universe - always pretending to be something they're not while secretly building everything around us.</p>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="joke-type">Roast</div>
+                        <h3>For your friend who's a bad texter</h3>
+                        <p>You reply to texts like a government agency - with long delays, vague answers, and the distinct feeling you don't actually care. Your response time is measured in business days, and "read receipts" should just say "seen... and ignored."</p>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="joke-type">Stand-up Bit</div>
+                        <h3>On Adulting</h3>
+                        <p>"Being an adult is just saying 'I should go to bed earlier' every night while progressively going to bed later. My circadian rhythm is basically a roulette wheel at this point. I'm not a night owl or an early bird - I'm some extinct dodo bird that stayed up too late and couldn't adapt."</p>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="joke-type">Meme Caption</div>
+                        <h3>For a cat staring judgmentally</h3>
+                        <p>"When you walk into the kitchen for the third time but still haven't fed me. I've seen better service at a DMV, Karen."</p>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="joke-type">Observational</div>
+                        <h3>On Social Media</h3>
+                        <p>"Social media is just people pretending their life is a movie while secretly knowing it's more of a blooper reel. We're all out here carefully curating our highlight reels while eating cereal for dinner in stained sweatpants."</p>
+                    </div>
+                </div>
+                <div class="carousel-nav">
+                    <div class="carousel-dot active" data-index="0"></div>
+                    <div class="carousel-dot" data-index="1"></div>
+                    <div class="carousel-dot" data-index="2"></div>
+                    <div class="carousel-dot" data-index="3"></div>
+                    <div class="carousel-dot" data-index="4"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section testimonials-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>What Comedians Say</h2>
+                <p>Professional comedians and writers using LOL-AI Ultra</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card card-3d" data-aos="fade-up" data-aos-delay="100" data-tilt data-tilt-max="5" data-tilt-speed="400">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">K</div>
+                        <div class="testimonial-author">
+                            <h4>Kunal Awasthi</h4>
+                            <p>Stand-up Comedian</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        "LOL-AI has become my secret weapon for writing sessions. It generates angles I'd never think of, and about 30% of my current act came from AI suggestions I refined. The savage mode is particularly brutal - perfect for roast battles!"
+                    </div>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="testimonial-card card-3d" data-aos="fade-up" data-aos-delay="200" data-tilt data-tilt-max="5" data-tilt-speed="400">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">R</div>
+                        <div class="testimonial-author">
+                            <h4>Rajendu Roy</h4>
+                            <p>Comedy Writer</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        "As a writer for a late-night show, I use LOL-AI daily to generate topical monologue jokes. It's scary how good it is at political satire. The AI personality selector lets me match different host styles - absolute game changer."
+                    </div>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+                <div class="testimonial-card card-3d" data-aos="fade-up" data-aos-delay="300" data-tilt data-tilt-max="5" data-tilt-speed="400">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">A</div>
+                        <div class="testimonial-author">
+                            <h4>Mohd. Afzal</h4>
+                            <p>Content Creator</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-text">
+                        "My meme pages have tripled in engagement since using LOL-AI's caption wizard. The AI understands viral humor better than most humans. I just upload my image and get 10 perfect caption options in seconds. Worth every penny."
+                    </div>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section pricing-section" id="pricing">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Simple Pricing</h2>
+                <p>Choose the plan that fits your comedic needs</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card card-3d" data-aos="fade-up" data-aos-delay="100" data-tilt data-tilt-max="5" data-tilt-speed="400">
+                    <div class="pricing-tier">Starter</div>
+                    <div class="pricing-price">$9<span class="pricing-period">/month</span></div>
+                    <div class="pricing-features">
+                        <div class="pricing-feature">100 joke generations/day</div>
+                        <div class="pricing-feature">3 AI personalities</div>
+                        <div class="pricing-feature">Basic joke types</div>
+                        <div class="pricing-feature">Email support</div>
+                    </div>
+                    <button class="btn btn-secondary">Get Started</button>
+                </div>
+                <div class="pricing-card card-3d popular" data-aos="fade-up" data-aos-delay="200" data-tilt data-tilt-max="5" data-tilt-speed="400">
+                    <div class="pricing-tier">Professional</div>
+                    <div class="pricing-price">$29<span class="pricing-period">/month</span></div>
+                    <div class="pricing-features">
+                        <div class="pricing-feature">Unlimited generations</div>
+                        <div class="pricing-feature">All AI personalities</div>
+                        <div class="pricing-feature">All joke types</div>
+                        <div class="pricing-feature">Script builder</div>
+                        <div class="pricing-feature">Priority support</div>
+                    </div>
+                    <button class="btn btn-primary">Get Professional</button>
+                </div>
+                <div class="pricing-card card-3d" data-aos="fade-up" data-aos-delay="300" data-tilt data-tilt-max="5" data-tilt-speed="400">
+                    <div class="pricing-tier">Enterprise</div>
+                    <div class="pricing-price">$99<span class="pricing-period">/month</span></div>
+                    <div class="pricing-features">
+                        <div class="pricing-feature">Unlimited generations</div>
+                        <div class="pricing-feature">Custom AI training</div>
+                        <div class="pricing-feature">API access</div>
+                        <div class="pricing-feature">Team collaboration</div>
+                        <div class="pricing-feature">Dedicated support</div>
+                    </div>
+                    <button class="btn btn-secondary">Contact Sales</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section faq-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Frequently Asked Questions</h2>
+                <p>Everything you need to know about LOL-AI Ultra</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="faq-question">How does the AI generate jokes?</div>
+                    <div class="faq-answer">
+                        <p>LOL-AI Ultra uses advanced natural language processing models trained on millions of comedy scripts, stand-up routines, and humorous content. It analyzes patterns in humor, understands context, and generates original jokes based on your prompts. The AI doesn't just recycle existing jokes - it creates fresh content tailored to your style.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="faq-question">Can I customize the AI's humor style?</div>
+                    <div class="faq-answer">
+                        <p>Absolutely! Our personality selector lets you choose from multiple comedy styles (savage, sarcastic, dad jokes, etc.), and you can further refine the tone with specific instructions. Over time, the AI learns your preferences to better match your unique comedic voice.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="faq-question">Is the content generated really original?</div>
+                    <div class="faq-answer">
+                        <p>Yes, LOL-AI Ultra creates original content based on your prompts. While it's trained on existing comedy, it doesn't simply copy or remix jokes. We have multiple systems in place to ensure originality, though we always recommend adding your personal touch to make the material truly yours.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="400">
+                    <div class="faq-question">Can I use this for professional comedy writing?</div>
+                    <div class="faq-answer">
+                        <p>Many professional comedians and writers use LOL-AI Ultra as a brainstorming tool. While the AI generates great material, the best results come when you use its output as inspiration and add your personal perspective. Think of it as your 24/7 writing partner who never runs out of ideas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section roadmap" id="roadmap">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Comedy Roadmap</h2>
+                <p>What's coming next to LOL-AI Ultra</p>
+            </div>
+            <div class="roadmap-items">
+                <div class="roadmap-item" data-aos="fade-up" data-aos-delay="100">
+                    <h3>User Accounts & Joke Saving</h3>
+                    <p>Create an account to save your favorite jokes, track your comedy style evolution, and access your history from any device. Sync across mobile and desktop with cloud backup.</p>
+                    <span class="date">Coming Q3 2025</span>
+                </div>
+                <div class="roadmap-item" data-aos="fade-up" data-aos-delay="200">
+                    <h3>Social Media Integration</h3>
+                    <p>One-click posting to Twitter, Instagram, and TikTok with auto-formatted jokes and meme templates. Schedule posts and track engagement metrics.</p>
+                    <span class="date">Coming Q4 2025</span>
+                </div>
+                <div class="roadmap-item" data-aos="fade-up" data-aos-delay="300">
+                    <h3>AI Learns Your Style</h3>
+                    <p>The more you use LOL-AI, the better it gets at matching your unique comedic voice and preferences. Automatic style adaptation based on your feedback.</p>
+                    <span class="date">Coming Q1 2026</span>
+                </div>
+                <div class="roadmap-item" data-aos="fade-up" data-aos-delay="400">
+                    <h3>Collaborative Comedy Writing</h3>
+                    <p>Work with friends or other comedians in real-time, with AI suggesting improvements and punchlines. Perfect for writing teams and comedy groups.</p>
+                    <span class="date">Coming Q2 2026</span>
+                </div>
+                <div class="roadmap-item" data-aos="fade-up" data-aos-delay="500">
+                    <h3>Voice Performance Mode</h3>
+                    <p>The AI will analyze your delivery style and suggest pacing, emphasis, and timing for maximum comedic effect. Includes recording and playback features.</p>
+                    <span class="date">Coming Q3 2026</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section cta-section">
+        <div class="container">
+            <div class="cta-content" data-aos="zoom-in">
+                <h2>Ready to Revolutionize Your Comedy?</h2>
+                <p>Join thousands of comedians, writers, and content creators using LOL-AI Ultra to generate hilarious content faster than ever before.</p>
+                <div class="cta-btns">
+                    <button class="btn btn-primary hvr-grow">Start Free Trial</button>
+                    <button class="btn btn-secondary hvr-grow">Schedule Demo</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <a href="#" class="footer-logo">LOL-AI</a>
+                <div class="footer-text">
+                    The most advanced AI-powered comedy writing assistant on the planet. Generating laughs .
+                </div>
+                <div class="footer-links">
+                    <a href="#features">Features</a>
+                    <a href="#chatbot">Chatbot</a>
+                    <a href="#demo">Demo</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#roadmap">Roadmap</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="newsletter">
+                    <input type="email" placeholder="Enter your email for comedy tips">
+                    <button>Subscribe</button>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="hvr-bob"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="hvr-bob"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hvr-bob"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" class="hvr-bob"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="hvr-bob"><i class="fab fa-discord"></i></a>
+                </div>
+                <div class="copyright">
+                    Made with <i class="fas fa-robot"></i> + <i class="fas fa-laugh-squint"></i> by Mohit Agrawal, Razin Abu K, Saurabh Sangwan © 2025
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.2/vanilla-tilt.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.3/howler.min.js"></script>
+    <script>
+        // Initialize AOS animations
+        AOS.init({
+            duration: 800,
+            once: true,
+            easing: 'ease-in-out-quart'
+        });
+
+        // Create particles
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 50;
+        
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            // Random properties
+            const size = Math.random() * 5 + 2;
+            const posX = Math.random() * 100;
+            const delay = Math.random() * 20;
+            const duration = Math.random() * 20 + 10;
+            
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${posX}%`;
+            particle.style.animationDelay = `${delay}s`;
+            particle.style.animationDuration = `${duration}s`;
+            
+            particlesContainer.appendChild(particle);
+        }
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        // Check for saved theme preference or use preferred color scheme
+        const currentTheme = localStorage.getItem('theme') || 
+                            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        
+        // Apply the current theme
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        themeIcon.className = currentTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        
+        // Toggle theme on button click
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeIcon.className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            
+            // Play sound effect
+            playSound('switch');
+        });
+        
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.classList.toggle('active');
+            
+            if (navLinks.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+                playSound('menu-open');
+            } else {
+                document.body.style.overflow = '';
+                playSound('menu-close');
+            }
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Chatbot functionality
+        const chatMessages = document.getElementById('chatMessages');
+        const userInput = document.getElementById('userInput');
+        const sendMessage = document.getElementById('sendMessage');
+        const typingIndicator = document.getElementById('typingIndicator');
+        
+        // Sample bot responses based on personality
+        const botResponses = {
+            savage: [
+                "You're like that one YouTube ad that plays twice, unskippable and full of nonsense — except even the ad has more value to offer.",
+"Talking to you feels like trying to install GTA 6 on a calculator. A complete waste of potential, time, and processing power.",
+"You walk around with the confidence of someone who skipped the tutorial of life and then blamed the game for being hard.",
+                "So my ex said, “You’ll never find someone like me.” I said, “That’s the point, sweetheart.”",
+        "You're built like an online order from Wish—what I wanted: Ryan Gosling. What I got: expired yogurt.",
+        "Your confidence is inspiring. Especially since it’s built on absolutely nothing.",
+        "You say you're different. Yeah—like a broken vending machine. Lights are on, but ain't nobody gettin' anything useful.",
+        "You talk a lot for someone whose brain is on airplane mode 24/7."
+            ],
+            sarcastic: [
+                "Oh, you have a plan? That's adorable. Is step one still 'blame everyone else when it fails' or have we reached 'gaslight and ghost' phase already?",
+"Sure, let’s follow your advice. I mean, who needs logic, research, or basic common sense when we’ve got blind confidence and vibes?",
+"I admire how you stay consistent — wrong every time, but consistently. That’s a skill most people don’t have.",
+
+        "You're the kind of person who says 'trust me' before crashing the group project.",
+        "You think you're mysterious, but you're just poorly explained.",
+        "I'd agree with your opinion, but then we’d both be wrong—and that’s a commitment.",
+        "You're like software updates. Annoying, slow, and nobody asked for you."
+            ],
+            dad: [
+                "I told my son a joke about construction. He said it was still under development, like his career choices. I told him, ‘At least one of us should be building something.’",
+"My daughter asked why I talk in puns. I said, ‘Because life’s already a mess, might as well make it pun-derful.’ She hasn’t spoken to me since. I consider that a dad-win.",
+"Every morning I tell myself I’ll be healthy, go for a jog, eat oats... and then the fridge says, ‘Ice cream is also a form of dairy.’ Who am I to argue with science?",
+
+                "I asked my wife if I was the only one she’s been with. She said yes—the others were at least competent.",
+        "I named my dog ‘Five Miles’ so I can say I walk five miles every day.",
+        "I used to be addicted to the hokey pokey... but I turned myself around.",
+        "What do you call a factory that makes okay products? A satisfactory.",
+        "Want to hear a joke about construction? I’m still building it."
+
+            ],
+            witty: [
+                "You say you’re the main character, but your storyline feels like a filler episode written during a writer’s strike.",
+"I’d love to hear your thoughts, but I promised myself I wouldn’t waste brain cells on background noise today.",
+"You know, being unique doesn’t mean being consistently wrong. There’s a thin line between original and ‘needs help.’",
+
+                
+
+        "If sarcasm burned calories, I’d be invisible by now.",
+        "Common sense called. You declined.",
+        "They say never judge a book by its cover—unless the book keeps screaming about NFTs.",
+        "You think you’re the main character, but bro, you're just in the background of someone else’s montage."
+            ],
+            absurd: [
+               "I once tried to become one with nature. Ended up arguing with a squirrel over a granola bar and now I'm banned from the park. Long story short, nature fights back.",
+"Yesterday, I asked my smart mirror who the smartest of them all is. It turned off, called Amazon customer care, and asked for a return request.",
+"My plant died because it said it couldn't handle the emotional pressure of living in the same room as me. Even flora has boundaries now.",
+
+
+        "I once dated a girl who only spoke in riddles. Our breakup was just her yelling, 'What has two legs, one heart, and walks away sad?'",
+        "I ate a clock yesterday. It was time-consuming.",
+        "The moon texted me last night. Said it’s sick of being compared to your pale excuses.",
+        "I sneezed and accidentally invented a new species of pasta. I call it sneezeguine."
+            ],
+            dark: [
+                "You know, if life gave you lemons, you'd probably start a lemonade stand... and still manage to bankrupt it. That’s not dark—it’s just talentless economics.",
+"I once asked if you'd change for the better. You said, 'Better? I barely function as is.' And honestly, that was the most self-aware thing you've ever said.",
+"You're not a red flag. You're the whole amusement park of regrets, and people still buy tickets thinking it'll be fun. Spoiler: it's not.",
+
+
+                "I'm not saying I hate you, but I would unplug your life support to charge my phone.",
+                "If I wanted to hear from an idiot, I'd take your advice.",
+                "You're like a cloud. When you disappear, it's a beautiful day.",
+                "I'd agree with you but then we'd both be wrong.",
+                "You're not pretty enough to be this stupid."
+            ],
+            punny: [
+                "Hey Girl,Does your Dad Works on a Bank? Because you have my Interest"
+            ],
+            observational: [
+                "If I wanted to hear from an idiot, I'd take your advice."
+            ]
+        };
+        
+        // Current personality
+        let currentPersonality = 'savage';
+        
+        // Personality selector
+        const personalityOptions = document.querySelectorAll('.personality-option');
+        personalityOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                personalityOptions.forEach(opt => opt.classList.remove('active'));
+                option.classList.add('active');
+                currentPersonality = option.textContent.toLowerCase().replace(' ', '');
+                playSound('click');
+                
+                // Update chat header
+                document.querySelector('.chat-title p').textContent = `Online - ${option.textContent} Mode`;
+                
+                // Bot responds to personality change
+                addMessage('bot', `Switched to ${option.textContent} mode. Hit me with your best setup!`);
+            });
+        });
+        
+        // Joke type selector
+        const jokeTypes = document.querySelectorAll('.joke-type');
+        jokeTypes.forEach(type => {
+            type.addEventListener('click', () => {
+                jokeTypes.forEach(t => t.classList.remove('active'));
+                type.classList.add('active');
+                playSound('click');
+                
+                // Bot responds to joke type change
+                addMessage('bot', `Got it! Let's generate some ${type.textContent}. What's your topic?`);
+            });
+        });
+        
+        // Send message function
+        function sendUserMessage() {
+            const message = userInput.value.trim();
+            if (message) {
+                addMessage('user', message);
+                userInput.value = '';
+                
+                // Show typing indicator
+                typingIndicator.style.display = 'flex';
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+                
+                // Bot responds after a delay
+                setTimeout(() => {
+                    typingIndicator.style.display = 'none';
+                    const randomResponse = botResponses[currentPersonality][Math.floor(Math.random() * botResponses[currentPersonality].length)];
+                    addMessage('bot', randomResponse);
+                    playSound('bot');
+                }, 1000 + Math.random() * 2000); // Random delay between 1-3 seconds
+            }
+        }
+        
+        // Add message to chat
+        function addMessage(sender, text) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message', `${sender}-message`);
+            messageDiv.textContent = text;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            // Animate bot avatar
+            animateBot();
+        }
+        
+        // Event listeners for sending messages
+        sendMessage.addEventListener('click', sendUserMessage);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendUserMessage();
+            }
+        });
+        
+        // Carousel functionality
+        const carouselSlide = document.getElementById('carouselSlide');
+        const carouselDots = document.querySelectorAll('.carousel-dot');
+        let currentSlide = 0;
+        let slideInterval;
+        
+        function goToSlide(index) {
+            currentSlide = index;
+            carouselSlide.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Update dots
+            carouselDots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+            
+            // Reset autoplay timer
+            resetSlideInterval();
+        }
+        
+        carouselDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                goToSlide(parseInt(dot.getAttribute('data-index')));
+                playSound('click');
+            });
+        });
+        
+        // Auto-advance carousel
+        function startSlideInterval() {
+            slideInterval = setInterval(() => {
+                currentSlide = (currentSlide + 1) % carouselDots.length;
+                goToSlide(currentSlide);
+            }, 5000);
+        }
+        
+        function resetSlideInterval() {
+            clearInterval(slideInterval);
+            startSlideInterval();
+        }
+        
+        startSlideInterval();
+        
+        // Pause on hover
+        carouselSlide.addEventListener('mouseenter', () => {
+            clearInterval(slideInterval);
+        });
+        
+        carouselSlide.addEventListener('mouseleave', () => {
+            startSlideInterval();
+        });
+        
+        // Initialize Lottie animation for bot
+        // Note: In a real implementation, you would load a Lottie JSON file
+        // This is a placeholder to simulate the effect
+        const botAvatar = document.getElementById('botAvatar');
+        let isBotAnimating = false;
+        
+        function animateBot() {
+            if (!isBotAnimating) {
+                isBotAnimating = true;
+                botAvatar.style.transform = 'translateY(-20px) rotateY(30deg)';
+                setTimeout(() => {
+                    botAvatar.style.transform = 'translateY(0) rotateY(0)';
+                    setTimeout(() => {
+                        isBotAnimating = false;
+                    }, 1000);
+                }, 1000);
+            }
+        }
+        
+        // Animate bot periodically
+        setInterval(animateBot, 8000);
+        
+        // Sound effects
+        const sounds = {
+            'click': new Howl({ src: ['https://assets.codepen.io/3364143/click.mp3'], volume: 0.5 }),
+            'switch': new Howl({ src: ['https://assets.codepen.io/3364143/switch.mp3'], volume: 0.3 }),
+            'bot': new Howl({ src: ['https://assets.codepen.io/3364143/robot.mp3'], volume: 0.4 }),
+            'menu-open': new Howl({ src: ['https://assets.codepen.io/3364143/menu-open.mp3'], volume: 0.5 }),
+            'menu-close': new Howl({ src: ['https://assets.codepen.io/3364143/menu-close.mp3'], volume: 0.5 })
+        };
+        
+        function playSound(type) {
+            if (sounds[type]) {
+                sounds[type].play();
+            }
+        }
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Initialize tilt effects on all cards
+        VanillaTilt.init(document.querySelectorAll(".card-3d"), {
+            max: 5,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.1,
+            scale: 1.02
+        });
+        
+        // FAQ accordion functionality
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                // Close all other items
+                faqItems.forEach(faq => {
+                    if (faq !== item) {
+                        faq.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item
+                item.classList.toggle('active');
+                
+                // Play sound
+                playSound('click');
+            });
+        });
+    </script>
+</body>
+</html>
